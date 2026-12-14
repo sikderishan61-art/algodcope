@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlgoScope: see algorithms work</title>
+<link rel="stylesheet" href="src/css/style.css">
+</head>
+<body data-view="sort">
+<header class="top">
+  <h1>AlgoScope</h1>
+  <nav class="side" aria-label="Visualizers">
+    <button data-view="sort" aria-current="true">Sorting</button>
+    <button data-view="search" aria-current="false">Searching</button>
+    <button data-view="graph" aria-current="false">Pathfinding</button>
+  </nav>
+</header>
+<div class="wrap">
+<main>
+  <section class="tools" role="toolbar" aria-label="Controls">
+    <label>Algorithm <select id="algo"></select></label>
+    <span class="btns"><button id="play" class="primary">Play</button><button id="prev">Back</button><button id="next">Step</button><button id="reset">Reset</button></span>
+    <label>Speed <input id="speed" type="range" min="1" max="10" value="6"></label>
+    <label class="only-data">Items <input id="size" type="range" min="5" max="60" value="30"></label>
+    <label class="only-search">Looking for <input id="target" type="number" value="42" step="1"></label>
+    <label class="only-graph">Draw <select id="tool"><option value="wall">Walls</option><option value="start">Start point</option><option value="end">Goal</option></select></label>
+    <button id="gen">New data</button><button id="clear" class="only-graph">Clear walls</button>
+  </section>
+  <p id="op" role="status" aria-live="polite"></p>
+  <div id="viz" class="viz" aria-label="Visualization"></div>
+  <progress id="progress" max="100" value="0" aria-label="Execution progress"></progress>
+  <dl id="stats" class="stats"></dl>
+  <p class="keys">Space starts and stops. The left and right arrow keys step. R resets.</p>
+</main>
+<aside id="info" class="info" aria-label="Algorithm notes"></aside>
+</div>
+<script type="module" src="src/js/app.js"></script>
+</body>
+</html>
